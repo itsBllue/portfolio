@@ -10,7 +10,8 @@ must ask, not invent.
 
 ## Status
 - [x] 1. v3 build on master, AGENTS.md, SPEC.md, CI (PR #15)
-- [ ] 2. Cyanotype restyle + recoloured city (PR #16, draft: finish with task 2b)
+- [ ] 2a. Reposition beyond FiveM (do first)
+- [ ] 2b. Cyanotype restyle review (PR #16, the code is already in it)
 - [ ] 2c. Bolder first screen and motion
 - [ ] 3. Selected work: Keyforge case study
 - [ ] 4. Real content: photo, Discord, CV dates, hero subline
@@ -19,6 +20,23 @@ must ask, not invent.
 - [ ] 7. Launch on tanweerbaig.co.uk
 
 ---
+
+## 2a. Reposition beyond FiveM (Tan's call, 2026-12-15)
+Do this first, because the hero copy in 2c depends on it. Tan: "I want to pivot from FiveM and not be the only thing I have done. My portfolio should also appeal to people who don't know what FiveM is."
+SPEC.md "Who it's for" already says how. Copy and ordering only, no new layout.
+
+**Prompt**
+> Read AGENTS.md, docs/SPEC.md (Who it's for, Done when) and docs/DESIGN.md. Reposition the site so it leads with
+> a general full-stack developer and treats FiveM as one proof, using content/site.ts and lib/page.ts only. 1) Reorder bundles:
+> full-stack web apps, APIs and AWS, front ends and 3D, FiveM last (rename its title to "Builds game-server scripts and interfaces"). 2) Hero intro
+> and site.title/description: no "FiveM" in them. Lead with what clients get (web apps, APIs, AWS, 3D) and a fixed quote in 48 hours. 3) The proof
+> line becomes "Systems I've built ran under load with 200+ concurrent users", with "on major game servers" as the detail, not the lead. 4) City HUD labels
+> become generic: "Users online", "Avg query", "Events/s", and the city's alt and aria text describe "a live system under load" with no FiveM. 5) FAQ: move FiveM
+> questions to the end and add 2 general ones (typical project size, how handover works). 6) About: lead with full-stack and the support-desk-to-code
+> story, FiveM as one paragraph. Keep the NDA-safe wording. Don't touch CSS.
+
+**Done when:** `grep -in fivem lib/page.ts content/site.ts` shows FiveM only in the bundle, the proof detail, the FAQ end, About and the CV. A stranger gets it in 5 seconds. CI is green.
+**Check by:** show the preview to one non-gamer for 5 seconds and ask what Tan does.
 
 ## 2b. Finish the Cyanotype restyle (PR #16)
 Already done in #16: kit removed, `public/css/tokens.css` + `site.css`, `public/site.js`, new `lib/page.ts`
@@ -36,7 +54,7 @@ and `lib/cv.ts`, city recoloured with no bloom, new poster, DESIGN.md in docs.
 
 ## 2c. Bolder first screen and motion (Tan's call, 2026-12-15)
 Goal in Tan's words: as soon as someone lands they see my name and the hero, it impresses, and it is not flashy.
-Do this after 2b is merged. It needs no new content. It may bend two DESIGN.md rules (single 720px
+Do this after 2a and 2b are merged. It needs no new content. It may bend two DESIGN.md rules (single 720px
 column, no parallax); DESIGN.md sections 4/5 and SPEC.md "Look" say how far.
 
 **References (what to borrow, nothing more)**
@@ -48,7 +66,7 @@ column, no parallax); DESIGN.md sections 4/5 and SPEC.md "Look" say how far.
 > Read AGENTS.md, docs/SPEC.md and docs/DESIGN.md (sections 4 and 5, "Bolder pass") and docs/PLAN.md 2c. Plan first and
 > wait for my OK. Then make the first screen (100svh at 1440x900 and at 390x844): 1) "Tan Baig" as the
 > largest thing on the page, Instrument Serif, clamp(64px, 13vw, 176px), with "I build things for [typed word]" under it. 2) A
-> proof strip pinned to the bottom of the first screen in mono 13px: "200+ concurrent players · AWS Certified Developer ·
+> proof strip pinned to the bottom of the first screen in mono 13px: "200+ concurrent users under load · AWS Certified Developer ·
 > Fixed quote in 48 hours · Keyforge, live" (the last item links out). 3) The city fills the rest of the first screen behind
 > a small HUD, with the headline readable on top (add a scrim from var(--bg), no glow). 4) The primary button "Send a brief" stays
 > above the fold. Then, from 1200px, make section titles a sticky left column with a section nav (active item's line grows) and
