@@ -79,38 +79,37 @@ function hero() {
   const h = site.hero;
   const [first] = h.typed;
   return `<section class="hero" aria-labelledby="hero-h">
-    <div class="wrap">
+    <div class="hero__content wrap wrap--wide">
       ${site.availability.open ? `<p class="badge badge--on">${esc(site.availability.text)}</p>` : ""}
       <h1 id="hero-h">
-        <span>${esc(h.greeting)}</span>
+        <span class="hero__name">${esc(h.name)}</span>
         <span class="hero__line" aria-hidden="true">${esc(h.lineStart)} <span class="hero__word" data-typed='${esc(JSON.stringify(h.typed))}'>${esc(first)}</span><span class="caret">|</span></span>
         <span class="hero__line hero__static">${esc(h.staticLine)}</span>
       </h1>
       <p class="lead">${esc(h.intro)}</p>
       <div class="row">
         <a class="btn btn--primary" href="#brief">${MAIN_ACTION}</a>
-        <a class="link" href="#services">What's next ↓</a>
+        <a class="link" href="#services">What I build ↓</a>
       </div>
     </div>
-    <div class="wrap wrap--wide">
-      <div class="city" data-city role="group" aria-label="A live 3D city in Three.js: ${esc(h.city.label)}">
-        <img class="city__poster" src="/city/poster.jpg" alt="A low-poly city at night in shades of blue, its streets full of glowing markers" width="1040" height="650" fetchpriority="high">
-        <div class="city__hud">
-          <p class="city__title">System live</p>
-          <dl class="city__stats">
-            <div><dt>Users online</dt><dd data-city-players>214</dd></div>
-            <div><dt>Avg query</dt><dd data-city-query>2.8 ms</dd></div>
-            <div><dt>Events/s</dt><dd data-city-eps>38</dd></div>
-          </dl>
-          <button class="city__toggle" type="button" aria-pressed="false" data-city-peak><span class="city__switch" aria-hidden="true"></span>Peak hour</button>
-          <p class="city__help">Drag to turn the city. Click a user to follow them.</p>
-        </div>
-        <ol class="city__feed" aria-hidden="true" data-city-feed></ol>
-        <p class="city__tag" role="status" hidden data-city-tag></p>
-        <button class="city__start btn" type="button" hidden data-city-start>Start the live city</button>
-        <button class="city__pause" type="button" aria-label="Pause the city" data-city-pause data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
+    <div class="city" data-city role="group" aria-label="A live 3D city in Three.js: ${esc(h.city.label)}">
+      <img class="city__poster" src="/city/poster.jpg" alt="A low-poly city at night in shades of blue, its streets full of glowing markers" width="1040" height="650" fetchpriority="high">
+      <div class="city__hud">
+        <p class="city__title">System live</p>
+        <dl class="city__stats">
+          <div><dt>Users online</dt><dd data-city-players>214</dd></div>
+          <div><dt>Avg query</dt><dd data-city-query>2.8 ms</dd></div>
+          <div><dt>Events/s</dt><dd data-city-eps>38</dd></div>
+        </dl>
+        <button class="city__toggle" type="button" aria-pressed="false" data-city-peak><span class="city__switch" aria-hidden="true"></span>Peak hour</button>
+        <p class="city__help">Drag to turn the city. Click a user to follow them.</p>
       </div>
+      <ol class="city__feed" aria-hidden="true" data-city-feed></ol>
+      <p class="city__tag" role="status" hidden data-city-tag></p>
+      <button class="city__start btn" type="button" hidden data-city-start>Start the live city</button>
+      <button class="city__pause" type="button" aria-label="Pause the city" data-city-pause data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
     </div>
+    <ul class="hero__strip mono wrap wrap--wide" aria-label="At a glance">${h.strip.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
   </section>`;
 }
 
@@ -129,10 +128,10 @@ function services() {
         </li>`,
     )
     .join("\n        ");
-  return `<section id="services" aria-labelledby="services-h" data-reveal>
+  return `<section id="services" aria-labelledby="services-h">
     <div class="wrap">
       ${secHead(1, "services-h", "What I build", "One script or a whole product.")}
-      <ol class="list">
+      <ol class="list" data-rows>
         ${items}
       </ol>
     </div>
@@ -142,14 +141,18 @@ function services() {
 /* ---------- proof ---------- */
 
 function proof() {
-  const statement = esc(site.proof.statement).replace(esc(site.proof.highlight), `<strong>${esc(site.proof.highlight)}</strong>`);
+  const { statement: text, highlight } = site.proof;
+  const at = text.indexOf(highlight);
+  const words = (t: string, tag?: string) =>
+    t.split(/\s+/).filter(Boolean).map((w) => (tag ? `<strong class="w">${esc(w)}</strong>` : `<span class="w">${esc(w)}</span>`)).join(" ");
+  const statement = at < 0 ? words(text) : [words(text.slice(0, at)), words(highlight, "strong"), words(text.slice(at + highlight.length))].filter(Boolean).join(" ");
   const facts = site.proof.facts
     .map((f) => `<li><span>${esc(f.label)}</span><span class="mono">${esc(f.detail)}</span></li>`)
     .join("");
-  return `<section id="proof" aria-labelledby="proof-h" data-reveal>
+  return `<section id="proof" aria-labelledby="proof-h">
     <div class="wrap">
       ${secHead(2, "proof-h", "Track record")}
-      <p class="statement">${statement}</p>
+      <p class="statement" data-fill>${statement}</p>
       <ul class="facts">${facts}</ul>
     </div>
   </section>`;
@@ -166,7 +169,7 @@ function processSection() {
         </li>`,
     )
     .join("\n        ");
-  return `<section id="process" aria-labelledby="process-h" data-reveal>
+  return `<section id="process" aria-labelledby="process-h">
     <div class="wrap">
       ${secHead(3, "process-h", "How a project runs", `A fixed quote ${esc(site.quoteTurnaround)}.`)}
       <ol class="list">
@@ -192,7 +195,7 @@ function about() {
   const a = site.about;
   const cv = site.cv;
   const rows = [...cv.experience.filter((e) => !e.period.includes("PLACEHOLDER")), ...cv.certifications, ...cv.education];
-  return `<section id="about" aria-labelledby="about-h" data-reveal>
+  return `<section id="about" aria-labelledby="about-h">
     <div class="wrap">
       ${secHead(4, "about-h", esc(a.heading))}
       <div class="about">
@@ -210,7 +213,7 @@ function about() {
 /* ---------- questions ---------- */
 
 function questions() {
-  return `<section id="questions" aria-labelledby="questions-h" data-reveal>
+  return `<section id="questions" aria-labelledby="questions-h">
     <div class="wrap">
       ${secHead(5, "questions-h", "Questions", "The things people ask before they send a brief.")}
       <div class="faq">
@@ -225,7 +228,7 @@ function questions() {
 function brief() {
   const c = site.contact;
   const opts = (list: string[]) => list.map((o) => `<option>${esc(o)}</option>`).join("");
-  return `<section id="brief" aria-labelledby="brief-h" data-reveal>
+  return `<section id="brief" aria-labelledby="brief-h">
     <div class="wrap">
       ${secHead(6, "brief-h", "Send a brief", `A few lines on what you're building is enough. You'll get a fixed quote ${esc(site.quoteTurnaround)}, with no call unless you want one.`)}
       <form class="form" action="/api/quote" method="post" data-endpoint="/api/quote" data-sent="Your brief is in. You'll have a quote ${esc(site.quoteTurnaround)}." novalidate>

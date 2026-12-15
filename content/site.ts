@@ -57,7 +57,9 @@ export const site = {
     "Full-stack developer in London. Web apps, APIs, AWS and interactive 3D front ends. Send a brief and get a fixed quote within 48 hours.",
 
   hero: {
-    greeting: "Hi, I'm Tan.",
+    name: "Tan Baig",
+    /** Pinned under the first screen. The Keyforge item is added in plan task 3, once its live URL is known. */
+    strip: ["200+ concurrent users under load", "AWS Certified Developer", "Fixed quote in 48 hours"],
     /** The hero's second line types each ending in turn (DESIGN.md, Motion). */
     lineStart: "I build things for",
     typed: ["the web.", "gamers.", "apps.", "AI workflows."],

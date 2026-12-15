@@ -40,14 +40,40 @@ if (word && !reduced) {
   })();
 }
 
-/* section reveal, once */
-const revealed = document.querySelectorAll("[data-reveal]");
+/* scroll moment 1: services rows rise once, in turn */
+const rows = document.querySelectorAll("[data-rows] > li");
 if (!reduced && "IntersectionObserver" in window) {
   root.classList.add("js");
+  rows.forEach((el, i) => el.style.setProperty("--i", i));
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-  }, { rootMargin: "0px 0px -10% 0px" });
-  revealed.forEach((el) => io.observe(el));
+  }, { rootMargin: "0px 0px -8% 0px" });
+  rows.forEach((el) => io.observe(el));
+}
+
+/* scroll moment 3: the proof statement fills in word by word (the city camera is moment 2, in city/city.ts) */
+const fill = document.querySelector("[data-fill]");
+if (fill && !reduced) {
+  const words = [...fill.querySelectorAll(".w")];
+  const update = () => {
+    const r = fill.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (innerHeight * 0.5 + r.height * 0.5)));
+    const n = Math.round(p * words.length);
+    words.forEach((w, i) => w.classList.toggle("is-on", i < n));
+  };
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+}
+
+/* nav: mark the section on screen */
+const navLinks = [...document.querySelectorAll('.nav__links a[href^="#"]:not(.nav__cta)')];
+if (navLinks.length && "IntersectionObserver" in window) {
+  const byId = new Map(navLinks.map((a) => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) byId.get(e.target.id)?.setAttribute("aria-current", String(e.isIntersecting));
+  }, { rootMargin: "-35% 0px -55% 0px" });
+  byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
 }
 
 /* cyanotype prints: on touch screens, expose the print in the middle of the viewport */
