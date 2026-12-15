@@ -18,3 +18,5 @@ jobs:
       - run: npm run build
       - name: Lighthouse (mobile)
         run: npx --yes @lhci/cli@0.15 autorun
+      - name: Lighthouse (desktop)
+        run: npx --yes @lhci/cli@0.15 autorun --config=lighthouserc.desktop.json
