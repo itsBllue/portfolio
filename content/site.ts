@@ -92,6 +92,20 @@ export const site = {
     ],
   },
 
+  /** Selected work. Add an object to show another project. An empty `url` shows the card without a link. */
+  work: [
+    {
+      title: "Keyforge, a 3D product configurator",
+      meta: "React · three.js · TypeScript",
+      year: "2026",
+      status: "Live",
+      // PLACEHOLDER: Keyforge production URL (Vercel project itsbllues-projects/keyforge)
+      url: "",
+      image: "/work/keyforge.jpg",
+      alt: "A 3D keyboard in the Keyforge configurator, with the option panel and live price beside it",
+      body: "A keyboard configurator built entirely from data, with live per-key pricing, typing sounds made in the browser and a colourway taken from a photo. Lighthouse accessibility 100, desktop performance 95, and 93 unit plus 13 browser tests run on every change.",
+    },
+  ],
   /** The three steps of a project, shown in the "How a project runs" section. */
   process: [
     {

@@ -118,6 +118,16 @@ em { font-style: italic; }
 @media (max-width: 639px) { .city__feed { display: none; } }
 @media (max-width: 639px) { .city__hud { display: none; } .city__start { top: 50%; } }
 
+/* project cards: the whole card is one link */
+.cards { display: grid; gap: var(--s-7); }
+.card { display: grid; gap: var(--s-3); color: inherit; text-decoration: none; border-radius: var(--radius); }
+a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.card .print { aspect-ratio: 16 / 10; margin-bottom: var(--s-2); }
+.card__meta { font-size: 13px; color: var(--muted); }
+.card h3 { font-size: var(--text-xl); }
+.card .badge { justify-self: start; margin-top: var(--s-2); }
+a.card:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+
 /* numbered lists: services, process */
 .list { display: grid; border-top: var(--border); }
 .list > li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--s-2) var(--s-4); padding-block: var(--s-6); border-bottom: var(--border); }
