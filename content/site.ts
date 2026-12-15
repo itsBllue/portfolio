@@ -19,13 +19,6 @@ export type Bundle = {
 
 export const bundles: Bundle[] = [
   {
-    id: "fivem",
-    title: "Writes FiveM scripts and NUI",
-    line: "New scripts or reworks, in-game interfaces in React or SolidJS, and MySQL queries that hold up at peak hours.",
-    name: "FiveM development",
-    skills: ["FiveM", "React", "SolidJS", "TypeScript", "MySQL"],
-  },
-  {
     id: "fullstack",
     title: "Builds full-stack web apps",
     line: "Customer portals, dashboards and booking systems: the interface, API, database and hosting, from one person.",
@@ -46,15 +39,22 @@ export const bundles: Bundle[] = [
     name: "Frontend builds",
     skills: ["TypeScript", "React", "Next.js", "Three.js", "Tailwind CSS", "Figma"],
   },
+  {
+    id: "fivem",
+    title: "Builds game-server scripts and interfaces",
+    line: "FiveM scripts and reworks, in-game interfaces in React or SolidJS, and MySQL queries that hold up at peak hours.",
+    name: "Game-server development (FiveM)",
+    skills: ["FiveM", "React", "SolidJS", "TypeScript", "MySQL"],
+  },
 ];
 
 export const site = {
   name: "Tan Baig",
   shortName: "Tan",
   url: "https://www.tanweerbaig.co.uk",
-  title: "Tan Baig: FiveM and web app developer in London",
+  title: "Tan Baig: full-stack developer in London",
   description:
-    "Full-stack developer in London. FiveM scripts and interfaces, web apps, APIs and AWS. Send a brief and get a quote within 48 hours.",
+    "Full-stack developer in London. Web apps, APIs, AWS and interactive 3D front ends. Send a brief and get a fixed quote within 48 hours.",
 
   hero: {
     greeting: "Hi, I'm Tan.",
@@ -64,9 +64,9 @@ export const site = {
     /** Read by screen readers and shown when motion is reduced. */
     staticLine: "I build things for the web, gamers, apps and AI workflows.",
     intro:
-      "I'm Tan. I build FiveM scripts and in-game interfaces, web apps, 3D in Three.js, APIs and AWS hosting. Send a brief and get a fixed quote within 48 hours.",
+      "I'm Tan. I build web apps, APIs and AWS hosting, plus 3D in Three.js when a product needs it. Send a brief and get a fixed quote within 48 hours.",
     /** The live Three.js city beside the headline (city/city.ts). */
-    city: { label: "214 players drive and walk round a city block; the panel shows the player count and query times, and peak hour doubles the load." },
+    city: { label: "214 users move through a city block; the panel shows users online and query times, and peak hour doubles the load." },
   },
 
   /** Shown as a small status in the nav and contact section. */
@@ -79,11 +79,13 @@ export const site = {
   quoteTurnaround: "within 48 hours",
 
   proof: {
+    /** The statement on the home page. `highlight` is the part set in the accent colour. */
     statement:
-      "Systems I've built have run on major FiveM servers with 200+ concurrent players.",
+      "Systems I've built have run under load with 200+ concurrent users on major game servers, where a slow query is something people notice within seconds.",
+    highlight: "200+ concurrent users",
     facts: [
       { label: "AWS Certified Developer – Associate", detail: "Amazon Web Services" },
-      { label: "Freelancing since 2021", detail: "Paid FiveM work" },
+      { label: "Freelancing since 2021", detail: "Web and game-server clients" },
       { label: "Three databases in production", detail: "PostgreSQL, MySQL, MongoDB" },
     ],
   },
@@ -106,12 +108,14 @@ export const site = {
 
   /** Questions section. Answers start with the answer. */
   faq: [
-    { q: "Can you fix a FiveM script I already have?", a: "Yes. Reworks of slow or broken scripts are a big part of my FiveM work." },
-    { q: "Which frameworks do you use for FiveM NUI?", a: "React or SolidJS, in TypeScript. I pick with you, based on what your server already runs." },
     { q: "Is the source code part of the delivery?", a: "Yes. At handover you get the full code, short docs on how it works and a support window we agree up front." },
     { q: "How are prices set?", a: "Each project gets a fixed quote after I read your brief. Budgets start under £500 for small jobs." },
-    { q: "Do you take remote FiveM work?", a: "Yes. I'm based in London and work remotely with servers and clients wherever they are." },
+    { q: "What size of project do you take?", a: "From a single feature to a full product. You see regular builds you can click through, so a bigger job never goes quiet." },
+    { q: "Can you work on an existing codebase?", a: "Yes. I can add to or rework an existing app once I've read the code." },
+    { q: "Do you take remote work?", a: "Yes. I'm based in London and work remotely with clients wherever they are." },
     { q: "Can I contact you on Discord?", a: "Yes. Leave your Discord username in the brief and I'll message you there." },
+    { q: "Can you fix a FiveM script I already have?", a: "Yes. Reworks of slow or broken scripts are a big part of my game-server work." },
+    { q: "Which frameworks do you use for FiveM NUI?", a: "React or SolidJS, in TypeScript. I pick with you, based on what your server already runs." },
   ],
 
   about: {
@@ -121,8 +125,8 @@ export const site = {
     photo: "/tan-placeholder.svg",
     photoAlt: "Tan Baig",
     paragraphs: [
-      "I'm Tan, a full-stack developer based in London. My foundation is FiveM: building systems for roleplay servers where hundreds of players hit the same code at once, and where a slow query is something people notice within seconds.",
-      "That taught me to care about the parts nobody sees as much as the parts they do. Today I build the whole stack, interface, API, database and cloud, for game servers and businesses alike.",
+      "I'm Tan, a full-stack developer based in London. I started in technical support, where I saw how software lets people down, and moved into building the interfaces, APIs and databases behind it.",
+      "One place I learned to build for scale was FiveM: systems for roleplay servers where hundreds of players hit the same code at once and a slow query shows within seconds. Today I build the whole stack, interface, API, database and cloud, for businesses and game servers alike.",
     ],
   },
 
@@ -143,9 +147,9 @@ export const site = {
     experience: [
       {
         role: "Freelance developer",
-        org: "FiveM & web, remote",
+        org: "Web and game servers, remote",
         period: "2021 – present",
-        body: "Scripts, interfaces and backend systems for major FiveM servers with 200+ concurrent players, plus web projects for private clients.",
+        body: "Web projects for private clients, plus scripts, interfaces and backend systems for major FiveM servers with 200+ concurrent players.",
       },
       {
         role: "Provisioning Advisor",

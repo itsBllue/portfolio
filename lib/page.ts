@@ -94,16 +94,16 @@ function hero() {
     </div>
     <div class="wrap wrap--wide">
       <div class="city" data-city role="group" aria-label="A live 3D city in Three.js: ${esc(h.city.label)}">
-        <img class="city__poster" src="/city/poster.jpg" alt="A low-poly city at night in shades of blue, its streets full of player markers" width="1040" height="650" fetchpriority="high">
+        <img class="city__poster" src="/city/poster.jpg" alt="A low-poly city at night in shades of blue, its streets full of glowing markers" width="1040" height="650" fetchpriority="high">
         <div class="city__hud">
-          <p class="city__title">Server live</p>
+          <p class="city__title">System live</p>
           <dl class="city__stats">
-            <div><dt>Players</dt><dd data-city-players>214</dd></div>
+            <div><dt>Users online</dt><dd data-city-players>214</dd></div>
             <div><dt>Avg query</dt><dd data-city-query>2.8 ms</dd></div>
             <div><dt>Events/s</dt><dd data-city-eps>38</dd></div>
           </dl>
           <button class="city__toggle" type="button" aria-pressed="false" data-city-peak><span class="city__switch" aria-hidden="true"></span>Peak hour</button>
-          <p class="city__help">Drag to turn the city. Click a player to follow them.</p>
+          <p class="city__help">Drag to turn the city. Click a user to follow them.</p>
         </div>
         <ol class="city__feed" aria-hidden="true" data-city-feed></ol>
         <p class="city__tag" role="status" hidden data-city-tag></p>
@@ -142,13 +142,14 @@ function services() {
 /* ---------- proof ---------- */
 
 function proof() {
+  const statement = esc(site.proof.statement).replace(esc(site.proof.highlight), `<strong>${esc(site.proof.highlight)}</strong>`);
   const facts = site.proof.facts
     .map((f) => `<li><span>${esc(f.label)}</span><span class="mono">${esc(f.detail)}</span></li>`)
     .join("");
   return `<section id="proof" aria-labelledby="proof-h" data-reveal>
     <div class="wrap">
       ${secHead(2, "proof-h", "Track record")}
-      <p class="statement">Systems I've built have run on major FiveM servers with <strong>200+ concurrent players</strong>, where a slow query is something people notice within seconds.</p>
+      <p class="statement">${statement}</p>
       <ul class="facts">${facts}</ul>
     </div>
   </section>`;
