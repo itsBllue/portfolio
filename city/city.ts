@@ -1,10 +1,10 @@
 /**
  * The living server city: the hero's Three.js scene.
  *
- * A city block at dusk with around 214 players (drivers and people on the pavements), each with a
- * glowing marker. A NUI-style panel shows the player count, the average query time and events per
- * second; a feed prints server events (garage:out, inventory:move ...). Drag to orbit, click a
- * player to follow them, toggle peak hour to roughly double the load.
+ * A city block at dusk with around 214 users (cars and people on the pavements), each with a
+ * glowing marker. A panel shows the users online, the average query time and events per
+ * second; a feed prints server events (order:created, payment:captured ...). Drag to orbit, click a
+ * user to follow them, toggle peak hour to roughly double the load.
  *
  * Mounted on [data-city] (see lib/page.ts). Bundled by esbuild into public/city/city.js
  * (npm run build:city). Phones and reduced motion get the poster first and a button to start.
@@ -37,7 +37,7 @@ const COLORS = {
   fog: 0x0e1024,
 };
 const CAR_PAINT = [0xe4e6f5, 0xc5cae4, 0x8c98ff, 0x2433c4, 0xa3a8c8, 0x3c4163, 0x161936, 0xd2d6ec];
-const EVENTS = ["garage:out", "inventory:move", "phone:message", "jobs:payout", "housing:enter", "mdt:search", "bank:transfer", "garage:store"];
+const EVENTS = ["order:created", "payment:captured", "session:start", "cart:add", "invoice:paid", "booking:confirmed", "search:query", "profile:update"];
 const NAMES = ["Rider", "Kade", "Mila", "Jonah", "Priyesh", "Sol", "Ava", "Remi", "Tobi", "Nia", "Ezra", "Lena", "Omar", "Iris", "Theo", "Zara"];
 
 /** a seeded random, so the city is the same on every load */
@@ -497,7 +497,7 @@ export function mountCity(host: HTMLElement) {
         const sp = v.set(pos.x, sel.kind === "car" ? 3.4 : 2.7, pos.z).project(camera);
         tag.hidden = false;
         tag.style.transform = `translate(${((sp.x + 1) / 2) * host.clientWidth}px, ${((1 - sp.y) / 2) * host.clientHeight}px)`;
-        const text = `${nameOf(p.id)} · ID ${p.id} · ${sel.kind === "car" ? "driving" : "on foot"} · ${p.event}`;
+        const text = `${nameOf(p.id)} · ID ${p.id} · ${sel.kind === "car" ? "on mobile" : "on desktop"} · ${p.event}`;
         if (tag.dataset.text !== text) { tag.dataset.text = text; tag.textContent = text; }
       }
     } else {

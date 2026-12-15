@@ -10,7 +10,7 @@ must ask, not invent.
 
 ## Status
 - [x] 1. v3 build on master, AGENTS.md, SPEC.md, CI (PR #15)
-- [ ] 2a. Reposition beyond FiveM (do first)
+- [x] 2a. Reposition beyond FiveM
 - [ ] 2b. Cyanotype restyle review (PR #16, the code is already in it)
 - [ ] 2c. Bolder first screen and motion
 - [ ] 3. Selected work: Keyforge case study
