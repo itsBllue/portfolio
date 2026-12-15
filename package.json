@@ -1,0 +1,29 @@
+{
+  "name": "tan-portfolio",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "build:city": "esbuild city/city.ts --bundle --minify --format=esm --target=es2020 --outfile=public/city/city.js",
+    "predev": "npm run build:city",
+    "dev": "next dev",
+    "prebuild": "npm run build:city",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.10",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.25.12",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env*.local
+.env
+next-env.d.ts
+*.tsbuildinfo
+
+.taste-skill/
+shots/
+backup-before-redesign.tar.gz
