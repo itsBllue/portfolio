@@ -11,7 +11,7 @@ must ask, not invent.
 ## Status
 - [x] 1. v3 build on master, AGENTS.md, SPEC.md, CI (PR #15)
 - [ ] 2. Cyanotype restyle + recoloured city (PR #16, draft: finish with task 2b)
-- [ ] 2c. Bolder layout and motion
+- [ ] 2c. Bolder first screen and motion
 - [ ] 3. Selected work: Keyforge case study
 - [ ] 4. Real content: photo, Discord, CV dates, hero subline
 - [ ] 5. Brief form sends email (Resend)
@@ -34,24 +34,31 @@ and `lib/cv.ts`, city recoloured with no bloom, new poster, DESIGN.md in docs.
 "Start the live city" button. Desktop starts the city by itself. CI is green, with Lighthouse accessibility at 95 or above.
 **Check by:** open the Vercel preview on your phone and laptop, then switch the ◐ theme. (2 minutes)
 
-## 2c. Bolder layout and motion (Tan's call, 2026-12-15: "bolder layout and motion")
-Do this after 2b is merged. It needs no new content. It is allowed to bend two DESIGN.md rules (single
-720px column, no parallax); DESIGN.md section 4/5 and SPEC.md "Look" were updated to say how far.
+## 2c. Bolder first screen and motion (Tan's call, 2026-12-15)
+Goal in Tan's words: as soon as someone lands they see my name and the hero, it impresses, and it is not flashy.
+Do this after 2b is merged. It needs no new content. It may bend two DESIGN.md rules (single 720px
+column, no parallax); DESIGN.md sections 4/5 and SPEC.md "Look" say how far.
+
+**References (what to borrow, nothing more)**
+- santifer.io: name-first greeting over one bold headline, a ringed portrait, and a proof strip right under the headline (press logos, GitHub stars).
+- brittanychiang.com: from 1200px, a sticky left column with name, role, one line and a section nav whose active line grows. Content scrolls on the right. Tag chips on each item.
+- Keep from us: Cyanotype colours, Instrument Serif, the live city. Not borrowed: dark-only theme, gradient text, cursor effects.
 
 **Prompt**
-> Read AGENTS.md, docs/SPEC.md and docs/DESIGN.md (sections 4 and 5, "Bolder pass"). Make the page
-> bolder without leaving the Cyanotype palette, fonts or tokens. Plan first and wait for my OK. Then:
-> 1) Hero: headline at clamp(56px, 12vw, 168px), the city full-bleed under it and the first screen
-> filling 100svh. 2) Wide layout at 1200px and up: section titles in a sticky left column, content on
-> the right (keep one column on phones). 3) Three scroll moments, no more: (a) services list rows
-> reveal one by one with oversized mono numerals, (b) the city's camera eases as you scroll past the
-> hero, (c) the "200+ concurrent players" statement fills in word by word. 4) A hover or focus state on every link and card with
-> some personality (underline draws in, the print exposes). Use transform and opacity only, put the scroll work in public/site.js,
-> and honour prefers-reduced-motion (static, nothing hidden). Don't add libraries.
+> Read AGENTS.md, docs/SPEC.md and docs/DESIGN.md (sections 4 and 5, "Bolder pass") and docs/PLAN.md 2c. Plan first and
+> wait for my OK. Then make the first screen (100svh at 1440x900 and at 390x844): 1) "Tan Baig" as the
+> largest thing on the page, Instrument Serif, clamp(64px, 13vw, 176px), with "I build things for [typed word]" under it. 2) A
+> proof strip pinned to the bottom of the first screen in mono 13px: "200+ concurrent players · AWS Certified Developer ·
+> Fixed quote in 48 hours · Keyforge, live" (the last item links out). 3) The city fills the rest of the first screen behind
+> a small HUD, with the headline readable on top (add a scrim from var(--bg), no glow). 4) The primary button "Send a brief" stays
+> above the fold. Then, from 1200px, make section titles a sticky left column with a section nav (active item's line grows) and
+> content on the right. Then at most three scroll moments (services rows reveal, city camera eases, proof statement fills word
+> by word). Use transform and opacity only, scroll code in public/site.js, honour prefers-reduced-motion, add no libraries.
 
-**Done when:** at 1440px the first screen is a statement, not a page of text. Exactly three scroll
-moments exist. Reduced motion shows everything with no movement. Mobile Performance is still 70 or above in CI.
-**Check by:** scroll the preview on a laptop and a phone, then turn on "reduce motion" in your OS and reload.
+**Done when:** at 1440x900 and 390x844 the first screen shows name, typed line, proof strip, button and city with
+no scrolling. Exactly three scroll moments exist. Reduced motion shows everything with no movement. Mobile Performance is
+still 70 or above in CI.
+**Check by:** open the preview cold on a laptop and a phone and ask yourself "who is this and what do they do?" within 3 seconds. Then turn on "reduce motion" and reload.
 
 ## 3. Selected work: Keyforge case study
 **Prompt**
