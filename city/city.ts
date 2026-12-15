@@ -11,10 +11,6 @@
  */
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 
 /* ---------- the layout of the city ---------- */
 
@@ -33,14 +29,14 @@ const PEAK = { cars: 150, walkers: 262 }; // 412 players
 const MAX = PEAK;
 
 const COLORS = {
-  ground: 0x141b19,
-  road: 0x222b29,
-  pavement: 0x36423e,
-  building: 0x3a4744,
-  accent: 0x9fc7b8,
-  fog: 0x161c1a,
+  ground: 0x0a0c1c,
+  road: 0x161936,
+  pavement: 0x232857,
+  building: 0x2b3275,
+  accent: 0x8c98ff,
+  fog: 0x0e1024,
 };
-const CAR_PAINT = [0xe3e2da, 0x9fc7b8, 0x3f6a92, 0xa8794a, 0x8e948d, 0xb23a3a, 0x2a2622, 0xd9ccb7];
+const CAR_PAINT = [0xe4e6f5, 0xc5cae4, 0x8c98ff, 0x2433c4, 0xa3a8c8, 0x3c4163, 0x161936, 0xd2d6ec];
 const EVENTS = ["garage:out", "inventory:move", "phone:message", "jobs:payout", "housing:enter", "mdt:search", "bank:transfer", "garage:store"];
 const NAMES = ["Rider", "Kade", "Mila", "Jonah", "Priyesh", "Sol", "Ava", "Remi", "Tobi", "Nia", "Ezra", "Lena", "Omar", "Iris", "Theo", "Zara"];
 
@@ -152,8 +148,8 @@ function windowMaterial(uniforms: { uPeak: { value: number } }) {
           float side = vWN.x + vWN.z * 3.0;
           float h = cityHash(id + vec2(vSeed * 17.3 + side * 5.1, vSeed));
           float lit = step(0.66 - uPeak * 0.18, h);
-          vec3 warm = vec3(1.0, 0.76, 0.46);
-          vec3 cool = vec3(0.62, 0.86, 0.92);
+          vec3 warm = vec3(0.89, 0.90, 0.96);
+          vec3 cool = vec3(0.55, 0.60, 1.0);
           vec3 c = mix(warm, cool, step(0.82, cityHash(id + 3.7 + vSeed)));
           float aboveStreet = step(0.9, vWP.y);
           totalEmissiveRadiance = win * lit * aboveStreet * (1.0 - roof) * c * (0.7 + 0.5 * h);
@@ -204,8 +200,8 @@ export function mountCity(host: HTMLElement) {
   controls.target.set(0, 5, 0);
 
   // light: a cool dusk sky and a low moon
-  scene.add(new THREE.HemisphereLight(0x7fa3b3, 0x1a2220, 1.5));
-  const moon = new THREE.DirectionalLight(0xc8dce6, 2.2);
+  scene.add(new THREE.HemisphereLight(0x9aa4e8, 0x0a0c1c, 1.5));
+  const moon = new THREE.DirectionalLight(0xd2d6ec, 2.2);
   moon.position.set(-40, 70, 30);
   moon.castShadow = true;
   moon.shadow.mapSize.set(1024, 1024);
@@ -240,7 +236,7 @@ export function mountCity(host: HTMLElement) {
 
   // lane dashes, faint, so the roads read as roads
   const dashGeo = new THREE.PlaneGeometry(1.1, 0.12);
-  const dashes = new THREE.InstancedMesh(dashGeo, new THREE.MeshBasicMaterial({ color: 0x3a4744 }), (N + 1) * 2 * 40);
+  const dashes = new THREE.InstancedMesh(dashGeo, new THREE.MeshBasicMaterial({ color: 0x2b3275 }), (N + 1) * 2 * 40);
   let di = 0;
   roads.forEach((x) => {
     for (let t = -HALF; t <= HALF; t += 2.6) {
@@ -291,15 +287,15 @@ export function mountCity(host: HTMLElement) {
 
   // red warning lights on the tallest towers, blinking slowly
   const towers = lots.filter((l) => l.h > 18);
-  const beacons = new THREE.InstancedMesh(new THREE.SphereGeometry(0.22, 8, 8), new THREE.MeshBasicMaterial({ color: 0xff3b30 }), Math.max(1, towers.length));
+  const beacons = new THREE.InstancedMesh(new THREE.SphereGeometry(0.22, 8, 8), new THREE.MeshBasicMaterial({ color: COLORS.accent }), Math.max(1, towers.length));
   towers.forEach((l, i) => beacons.setMatrixAt(i, m4.compose(v.set(l.x, 0.24 + l.h + 0.3, l.z), q.identity(), s)));
   beacons.count = towers.length;
   scene.add(beacons);
 
   // parks: dark grass and round trees
-  const grass = new THREE.InstancedMesh(blockGeo, new THREE.MeshStandardMaterial({ color: 0x1e2e22, roughness: 1 }), Math.max(1, parks.length));
+  const grass = new THREE.InstancedMesh(blockGeo, new THREE.MeshStandardMaterial({ color: 0x161d4a, roughness: 1 }), Math.max(1, parks.length));
   const treeCount = parks.length * 9;
-  const trees = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.9, 0), new THREE.MeshStandardMaterial({ color: 0x2f4a36, roughness: 1, flatShading: true }), Math.max(1, treeCount));
+  const trees = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.9, 0), new THREE.MeshStandardMaterial({ color: 0x2433c4, roughness: 1, flatShading: true }), Math.max(1, treeCount));
   parks.forEach((p, i) => {
     grass.setMatrixAt(i, m4.compose(v.set(p.x, 0.26, p.z), q.identity(), new THREE.Vector3(BLOCK - 1.2, 0.06, BLOCK - 1.2)));
     for (let t = 0; t < 9; t++) {
@@ -312,8 +308,8 @@ export function mountCity(host: HTMLElement) {
   trees.castShadow = true;
   scene.add(grass, trees);
 
-  // street lamps at the crossings: emissive heads, the bloom does the glow
-  const lamps = new THREE.InstancedMesh(new THREE.SphereGeometry(0.18, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffd49a }), (N + 1) * (N + 1) * 4);
+  // street lamps at the crossings
+  const lamps = new THREE.InstancedMesh(new THREE.SphereGeometry(0.18, 8, 8), new THREE.MeshBasicMaterial({ color: 0xe4e6f5 }), (N + 1) * (N + 1) * 4);
   let li = 0;
   roads.forEach((x) => roads.forEach((z) => {
     for (const [ox, oz] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) lamps.setMatrixAt(li++, m4.compose(v.set(x + ox * (ROAD / 2 + 0.3), 2.2, z + oz * (ROAD / 2 + 0.3)), q.identity(), s));
@@ -322,13 +318,13 @@ export function mountCity(host: HTMLElement) {
 
   /* players */
   const carBody = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 0.55, 0.85), new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.5 }), MAX.cars);
-  const carTop = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.4, 0.75), new THREE.MeshStandardMaterial({ color: 0x0e1312, roughness: 0.2, metalness: 0.6 }), MAX.cars);
-  const heads = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.14, 0.7), new THREE.MeshBasicMaterial({ color: 0xfff3da }), MAX.cars);
-  const tails = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.12, 0.7), new THREE.MeshBasicMaterial({ color: 0xff2a2a }), MAX.cars);
+  const carTop = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.4, 0.75), new THREE.MeshStandardMaterial({ color: 0x0a0c1c, roughness: 0.2, metalness: 0.6 }), MAX.cars);
+  const heads = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.14, 0.7), new THREE.MeshBasicMaterial({ color: 0xe4e6f5 }), MAX.cars);
+  const tails = new THREE.InstancedMesh(new THREE.BoxGeometry(0.06, 0.12, 0.7), new THREE.MeshBasicMaterial({ color: 0x5b66e8 }), MAX.cars);
   const paint = new THREE.Color();
   for (let i = 0; i < MAX.cars; i++) carBody.setColorAt(i, paint.setHex(CAR_PAINT[i % CAR_PAINT.length]));
   carBody.castShadow = true;
-  const people = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.13, 0.32, 2, 6), new THREE.MeshStandardMaterial({ color: 0xbfc4bd, roughness: 0.8 }), MAX.walkers);
+  const people = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.13, 0.32, 2, 6), new THREE.MeshStandardMaterial({ color: 0xc5cae4, roughness: 0.8 }), MAX.walkers);
   const markers = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.55, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(COLORS.accent).multiplyScalar(1.35) }), MAX.cars + MAX.walkers);
   for (const m of [carBody, carTop, heads, tails, people, markers]) {
     m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -350,12 +346,6 @@ export function mountCity(host: HTMLElement) {
   ring.visible = false;
   scene.add(ring);
 
-  /* post: bloom on the windows, lamps and lights */
-  const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.7, 0.5, 0.7);
-  composer.addPass(bloom);
-  composer.addPass(new OutputPass());
 
   /* the panel, the feed and the label */
   const $ = <T extends Element>(sel: string) => host.querySelector<T>(sel);
@@ -450,8 +440,6 @@ export function mountCity(host: HTMLElement) {
     const h = host.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
-    composer.setSize(w, h);
-    bloom.resolution.set(w, h);
     camera.aspect = w / h;
     // keep the whole city in view on narrow frames
     camera.fov = w / h < 0.9 ? 46 : w / h < 1.2 ? 40 : 34;
@@ -492,7 +480,7 @@ export function mountCity(host: HTMLElement) {
     for (const m of [carBody, carTop, heads, tails, people, markers]) m.instanceMatrix.needsUpdate = true;
 
     // the blinking tower lights: a slow 2.4 s cycle
-    (beacons.material as THREE.MeshBasicMaterial).color.setScalar(0).setRGB(0.4 + 0.6 * Math.max(0, Math.sin(clock * 2.6)), 0.08, 0.06);
+    { const k = 0.35 + 0.65 * Math.max(0, Math.sin(clock * 2.6)); (beacons.material as THREE.MeshBasicMaterial).color.setRGB(0.55 * k, 0.6 * k, 1.0 * k); }
 
     // follow the selected player
     if (selected) {
@@ -521,10 +509,9 @@ export function mountCity(host: HTMLElement) {
     clock += dt;
     peakMix += ((peak ? 1 : 0) - peakMix) * Math.min(1, dt * 2 || 1);
     uniforms.uPeak.value = peakMix;
-    bloom.strength = 0.7 + peakMix * 0.2;
     place(dt);
     controls.update(dt || undefined);
-    composer.render();
+    renderer.render(scene, camera);
   }
 
   /* run only when seen, and pause on request */
@@ -563,7 +550,7 @@ export function mountCity(host: HTMLElement) {
   controls.addEventListener("start", () => { controls.autoRotate = false; clearTimeout(idle); });
   controls.addEventListener("end", () => { idle = window.setTimeout(() => { controls.autoRotate = !reduced; }, 5000); });
   // a still frame draws even when paused or after a drag
-  controls.addEventListener("change", () => { if (!running) composer.render(); });
+  controls.addEventListener("change", () => { if (!running) renderer.render(scene, camera); });
 
   resize();
   updatePanel(true);
