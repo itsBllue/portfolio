@@ -571,13 +571,22 @@ export function mountCity(host: HTMLElement) {
 
 /* ---------- boot ---------- */
 
+/** True when WebGL would run on the CPU (no graphics chip): the live city would stall the page there. */
+function softwareGL() {
+  const gl = document.createElement("canvas").getContext("webgl");
+  const info = gl?.getExtension("WEBGL_debug_renderer_info");
+  const name = info ? String(gl!.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+  gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  return /swiftshader|llvmpipe|software/i.test(name);
+}
+
 function boot() {
   const host = document.querySelector<HTMLElement>("[data-city]");
   if (!host) return;
   const phone = matchMedia("(max-width: 639px)").matches;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const start = host.querySelector<HTMLButtonElement>("[data-city-start]");
-  if ((phone || reduced) && start) {
+  if ((phone || reduced || softwareGL()) && start) {
     // the poster first; the scene only on a tap
     start.hidden = false;
     start.addEventListener("click", () => { start.hidden = true; mountCity(host); }, { once: true });

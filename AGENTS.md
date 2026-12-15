@@ -17,7 +17,7 @@ Read this file, docs/SPEC.md and docs/DESIGN.md before every task. Keep the part
 - lib/page.ts     : builds the home page HTML from content. lib/cv.ts builds /cv.
 - app/route.ts, app/cv/route.ts : serve those pages. app/api/quote/route.ts : brief form -> Resend email.
 - city/city.ts    : Three.js "living server city" hero. Bundled by esbuild to public/city/city.js (generated, not committed).
-- public/css/     : tokens.css (Cyanotype tokens) + site.css. public/site.js: theme, typewriter, reveal, form.
+- public/css/     : tokens.css (Cyanotype tokens + @font-face) + site.css. public/fonts/: self-hosted woff2. public/site.js: theme, typewriter, reveal, form.
 - public/work/    : project screenshots for Selected work.
 - docs/SPEC.md    : audience, scope, Done when, Check by. If a request conflicts with it, stop and ask.
 - docs/DESIGN.md  : the Cyanotype look. Follow it strictly for any visual change.
@@ -37,3 +37,4 @@ Read this file, docs/SPEC.md and docs/DESIGN.md before every task. Keep the part
 7. After 2 failed fixes, stop: give the top 3 likely causes and what evidence to send back.
 8. Before handing over, review your own diff for anything duplicated, dead or unused.
 9. Update docs/SPEC.md when a rule changes, and this map when the structure changes.
+10. Ponytail (github.com/DietrichGebert/ponytail, MIT): write the smallest change that fully works. Reuse what exists, then the platform, then an installed dependency; never add a dependency for a few lines. Never cut validation, error handling, security or accessibility. Risky new logic gets one small test. End each reply with what you skipped and any risk.

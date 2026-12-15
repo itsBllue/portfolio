@@ -16,7 +16,7 @@ must ask, not invent.
 - [ ] 3. Selected work: Keyforge case study
 - [ ] 4. Real content: photo, Discord, CV dates, hero subline
 - [ ] 5. Brief form sends email (Resend)
-- [ ] 6. Performance pass to the spec's Lighthouse targets
+- [x] 6. Performance pass to the spec's Lighthouse targets
 - [ ] 7. Launch on tanweerbaig.co.uk
 
 ---
