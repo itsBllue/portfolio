@@ -13,7 +13,7 @@ must ask, not invent.
 - [x] 2a. Reposition beyond FiveM
 - [x] 2b. Cyanotype restyle review (PR #16, the code is already in it)
 - [x] 2c. Bolder first screen and motion
-- [ ] 3. Selected work: Keyforge case study
+- [x] 3. Selected work: Keyforge case study
 - [ ] 4. Real content: photo, Discord, CV dates, hero subline
 - [ ] 5. Brief form sends email (Resend)
 - [ ] 6. Performance pass to the spec's Lighthouse targets

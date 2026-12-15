@@ -13,7 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Read this file, docs/SPEC.md and docs/DESIGN.md before every task. Keep the part below under 40 lines.
 
 ## Project map
-- content/site.ts : all copy (hero, bundles, FAQ, contact, CV). Search PLACEHOLDER for gaps.
+- content/site.ts : all copy (hero, work cards, bundles, FAQ, contact, CV). Search PLACEHOLDER for gaps.
 - lib/page.ts     : builds the home page HTML from content. lib/cv.ts builds /cv.
 - app/route.ts, app/cv/route.ts : serve those pages. app/api/quote/route.ts : brief form -> Resend email.
 - city/city.ts    : Three.js "living server city" hero. Bundled by esbuild to public/city/city.js (generated, not committed).

@@ -49,6 +49,7 @@ export function head({ title, description, path = "/" }: { title: string; descri
 }
 
 const navLinks = [
+  { href: "#work", label: "work" },
   { href: "#services", label: "services" },
   { href: "#about", label: "about" },
   { href: "#brief", label: "contact", cta: true },
@@ -113,6 +114,29 @@ function hero() {
   </section>`;
 }
 
+/* ---------- selected work ---------- */
+
+function work() {
+  const cards = site.work
+    .map((w, i) => {
+      const inner = `<div class="print"><img src="${esc(w.image)}" alt="${esc(w.alt)}" width="1440" height="900" loading="lazy"></div>
+          <p class="card__meta mono">${String(i + 1).padStart(2, "0")} — ${esc(w.meta)} — ${esc(w.year)}</p>
+          <h3>${esc(w.title)}</h3>
+          <p>${esc(w.body)}</p>
+          <p class="badge">${esc(w.url ? w.status : "In progress")}</p>`;
+      return `<li>${w.url ? `<a class="card" href="${esc(w.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card">${inner}</div>`}</li>`;
+    })
+    .join("\n        ");
+  return `<section id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      ${secHead(1, "work-h", "Selected work", "Something I built from a blank page.")}
+      <ul class="cards">
+        ${cards}
+      </ul>
+    </div>
+  </section>`;
+}
+
 /* ---------- services ---------- */
 
 function services() {
@@ -130,7 +154,7 @@ function services() {
     .join("\n        ");
   return `<section id="services" aria-labelledby="services-h">
     <div class="wrap">
-      ${secHead(1, "services-h", "What I build", "One script or a whole product.")}
+      ${secHead(2, "services-h", "What I build", "One script or a whole product.")}
       <ol class="list" data-rows>
         ${items}
       </ol>
@@ -151,7 +175,7 @@ function proof() {
     .join("");
   return `<section id="proof" aria-labelledby="proof-h">
     <div class="wrap">
-      ${secHead(2, "proof-h", "Track record")}
+      ${secHead(3, "proof-h", "Track record")}
       <p class="statement" data-fill>${statement}</p>
       <ul class="facts">${facts}</ul>
     </div>
@@ -171,7 +195,7 @@ function processSection() {
     .join("\n        ");
   return `<section id="process" aria-labelledby="process-h">
     <div class="wrap">
-      ${secHead(3, "process-h", "How a project runs", `A fixed quote ${esc(site.quoteTurnaround)}.`)}
+      ${secHead(4, "process-h", "How a project runs", `A fixed quote ${esc(site.quoteTurnaround)}.`)}
       <ol class="list">
         ${steps}
       </ol>
@@ -197,7 +221,7 @@ function about() {
   const rows = [...cv.experience.filter((e) => !e.period.includes("PLACEHOLDER")), ...cv.certifications, ...cv.education];
   return `<section id="about" aria-labelledby="about-h">
     <div class="wrap">
-      ${secHead(4, "about-h", esc(a.heading))}
+      ${secHead(5, "about-h", esc(a.heading))}
       <div class="about">
         <div class="about__photo print"><img src="${esc(a.photo)}" alt="${esc(a.photoAlt)}" width="240" height="240" loading="lazy"></div>
         <div class="about__body">
@@ -215,7 +239,7 @@ function about() {
 function questions() {
   return `<section id="questions" aria-labelledby="questions-h">
     <div class="wrap">
-      ${secHead(5, "questions-h", "Questions", "The things people ask before they send a brief.")}
+      ${secHead(6, "questions-h", "Questions", "The things people ask before they send a brief.")}
       <div class="faq">
         ${site.faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("\n        ")}
       </div>
@@ -230,7 +254,7 @@ function brief() {
   const opts = (list: string[]) => list.map((o) => `<option>${esc(o)}</option>`).join("");
   return `<section id="brief" aria-labelledby="brief-h">
     <div class="wrap">
-      ${secHead(6, "brief-h", "Send a brief", `A few lines on what you're building is enough. You'll get a fixed quote ${esc(site.quoteTurnaround)}, with no call unless you want one.`)}
+      ${secHead(7, "brief-h", "Send a brief", `A few lines on what you're building is enough. You'll get a fixed quote ${esc(site.quoteTurnaround)}, with no call unless you want one.`)}
       <form class="form" action="/api/quote" method="post" data-endpoint="/api/quote" data-sent="Your brief is in. You'll have a quote ${esc(site.quoteTurnaround)}." novalidate>
         <div class="field field--full"><label for="f-bundle">Building</label>
           <select id="f-bundle" name="bundle" required aria-describedby="f-bundle-err">${bundles.map((b) => `<option value="${b.id}"${b.id === "fullstack" ? " selected" : ""}>${esc(b.name)}</option>`).join("")}</select>
@@ -291,6 +315,7 @@ ${head({ title: site.title, description: site.description })}
 ${nav()}
 <main id="top">
   ${hero()}
+  ${work()}
   ${services()}
   ${proof()}
   ${processSection()}
