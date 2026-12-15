@@ -198,6 +198,8 @@ export function mountCity(host: HTMLElement) {
   controls.autoRotate = !reduced;
   controls.autoRotateSpeed = 0.45;
   controls.target.set(0, 5, 0);
+  const BASE_DIST = camera.position.distanceTo(controls.target);
+  let heroP = 0;
 
   // light: a cool dusk sky and a low moon
   scene.add(new THREE.HemisphereLight(0x9aa4e8, 0x0a0c1c, 1.5));
@@ -510,6 +512,11 @@ export function mountCity(host: HTMLElement) {
     peakMix += ((peak ? 1 : 0) - peakMix) * Math.min(1, dt * 2 || 1);
     uniforms.uPeak.value = peakMix;
     place(dt);
+    // scroll moment 2: the camera eases in as the hero scrolls away
+    if (!reduced) {
+      heroP += (Math.min(1, scrollY / innerHeight) - heroP) * Math.min(1, dt * 4 || 1);
+      controls.minDistance = controls.maxDistance = BASE_DIST * (1 - 0.22 * heroP);
+    }
     controls.update(dt || undefined);
     renderer.render(scene, camera);
   }
