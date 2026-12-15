@@ -1,8 +1,9 @@
 # Portfolio v3: spec
 
 ## Who it's for
-1. FiveM server owners who want scripts or in-game UI (NUI). They arrive from Discord links, often on a phone.
-2. Small businesses and startups who want a web app, API or AWS setup and will send a brief.
+Positioning (Tan, 2026-12-15): a full-stack developer for everyone, not a FiveM developer. FiveM is one proof of scale, never the headline.
+1. Small businesses and startups who need a web app, API, AWS setup or interactive front end and will send a brief. Primary.
+2. Game-server owners (FiveM) who want scripts or in-game UI. Secondary: one bundle, listed last.
 Recruiters get a quiet /cv page only.
 
 ## What a visitor should do
@@ -16,7 +17,7 @@ Not deployed yet. Live tanweerbaig.co.uk is still the 2021 site.
 ## Look
 Cyanotype system (Dec 2026): washed periwinkle / ultramarine, deep navy in dark mode, follows system theme,
 Instrument Serif + Instrument Sans + JetBrains Mono, rotating hero line (web, gamers, apps, AI workflows).
-The city stays as the one 3D moment, recoloured to match. No other heavy effects.
+The city stays as the one 3D moment, recoloured to match. Bolder pass: big hero type and at most three scroll moments (see DESIGN.md). No other heavy effects.
 
 ## In scope
 - Work section: Keyforge case study card (screenshots, 3 results) linking out to its own Vercel site.
@@ -27,11 +28,13 @@ The city stays as the one 3D moment, recoloured to match. No other heavy effects
 Blog, CMS, new demos (Keyforge is the demo), hosting Keyforge inside the portfolio.
 
 ## Done when
+- Someone who has never heard of FiveM can say what Tan does after 5 seconds on the first screen. The word FiveM is not in the hero or the first-screen proof strip.
 - A brief sent from the live site arrives in Tan's inbox.
 - Lighthouse: mobile Performance >= 70, desktop >= 85, Accessibility >= 95.
 - Phones and reduce-motion get the poster image, not the live city, until tapped.
 - No PLACEHOLDER text left; Keyforge link opens the live configurator.
 
 ## Check by
+- Show the preview for 5 seconds to one person who doesn't know FiveM and ask "what does he do?"
 - CI on every PR: build, typecheck, Lighthouse CI.
 - Tan: open the Vercel preview on a phone and a laptop, send one test brief (2 minutes).

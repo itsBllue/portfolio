@@ -1,8 +1,7 @@
 # tanweerbaig.co.uk — v3
 
-Next.js + TypeScript. The pages are plain HTML documents served by route handlers, styled and
-animated by the taste-skill kit in `public/assets` (layout system, live UI fragments, the hero's
-glass shader, two scroll moments, real tool logos).
+Next.js + TypeScript. The pages are plain HTML documents served by route handlers, styled with
+the Cyanotype design system (`docs/DESIGN.md`, `public/css/`), with a live Three.js city in the hero.
 
 ## Run it
 
@@ -19,9 +18,6 @@ details and CV entries. Search it for `PLACEHOLDER` for things you still need to
 
 - `lib/page.ts` builds the home page from that content (`app/route.ts` serves it).
 - `lib/cv.ts` builds `/cv` (`app/cv/route.ts`).
-- The mock windows (the release list, the test run, the Lua script) are written in `lib/page.ts`.
-
-Don't edit the files in `public/assets`: they are the design kit.
 
 ## Quote form
 

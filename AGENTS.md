@@ -10,15 +10,18 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # AGENTS.md: tanweerbaig.co.uk
 
-Read this file and docs/SPEC.md before every task. Keep the part below under 40 lines.
+Read this file, docs/SPEC.md and docs/DESIGN.md before every task. Keep the part below under 40 lines.
 
 ## Project map
 - content/site.ts : all copy (hero, bundles, FAQ, contact, CV). Search PLACEHOLDER for gaps.
 - lib/page.ts     : builds the home page HTML from content. lib/cv.ts builds /cv.
 - app/route.ts, app/cv/route.ts : serve those pages. app/api/quote/route.ts : brief form -> Resend email.
 - city/city.ts    : Three.js "living server city" hero. Bundled by esbuild to public/city/city.js (generated, not committed).
-- public/assets/  : taste-skill design kit. Don't edit.
+- public/css/     : tokens.css (Cyanotype tokens) + site.css. public/site.js: theme, typewriter, reveal, form.
+- public/work/    : project screenshots for Selected work.
 - docs/SPEC.md    : audience, scope, Done when, Check by. If a request conflicts with it, stop and ask.
+- docs/DESIGN.md  : the Cyanotype look. Follow it strictly for any visual change.
+- docs/PLAN.md    : the task list, with a prompt for each task. Tick tasks off as they merge.
 
 ## Commands
 - Install: `npm ci` · Dev: `npm run dev` · Typecheck: `npm run typecheck` · Build: `npm run build`
