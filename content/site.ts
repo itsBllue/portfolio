@@ -64,7 +64,7 @@ export const site = {
     /** Read by screen readers and shown when motion is reduced. */
     staticLine: "I build things for the web, gamers, apps and AI workflows.",
     intro:
-      "I'm Tan. I build web apps, APIs and AWS hosting, plus 3D in Three.js when a product needs it. Send a brief and get a fixed quote within 48 hours.",
+      "I build web apps, APIs and AWS hosting, plus 3D in Three.js when a product needs it. Send a brief and get a fixed quote within 48 hours.",
     /** The live Three.js city beside the headline (city/city.ts). */
     city: { label: "214 users move through a city block; the panel shows users online and query times, and peak hour doubles the load." },
   },

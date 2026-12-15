@@ -83,8 +83,8 @@ function hero() {
       ${site.availability.open ? `<p class="badge badge--on">${esc(site.availability.text)}</p>` : ""}
       <h1 id="hero-h">
         <span>${esc(h.greeting)}</span>
-        <span class="hero__line">${esc(h.lineStart)} <span class="hero__word" data-typed='${esc(JSON.stringify(h.typed))}'>${esc(first)}</span><span class="caret" aria-hidden="true">|</span></span>
-        <span class="sr-only">${esc(h.staticLine)}</span>
+        <span class="hero__line" aria-hidden="true">${esc(h.lineStart)} <span class="hero__word" data-typed='${esc(JSON.stringify(h.typed))}'>${esc(first)}</span><span class="caret">|</span></span>
+        <span class="hero__line hero__static">${esc(h.staticLine)}</span>
       </h1>
       <p class="lead">${esc(h.intro)}</p>
       <div class="row">
