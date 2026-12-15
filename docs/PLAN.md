@@ -11,6 +11,7 @@ must ask, not invent.
 ## Status
 - [x] 1. v3 build on master, AGENTS.md, SPEC.md, CI (PR #15)
 - [ ] 2. Cyanotype restyle + recoloured city (PR #16, draft: finish with task 2b)
+- [ ] 2c. Bolder layout and motion
 - [ ] 3. Selected work: Keyforge case study
 - [ ] 4. Real content: photo, Discord, CV dates, hero subline
 - [ ] 5. Brief form sends email (Resend)
@@ -32,6 +33,25 @@ and `lib/cv.ts`, city recoloured with no bloom, new poster, DESIGN.md in docs.
 **Done when:** no DESIGN.md rule is broken. Phone and reduced motion show the poster and the
 "Start the live city" button. Desktop starts the city by itself. CI is green, with Lighthouse accessibility at 95 or above.
 **Check by:** open the Vercel preview on your phone and laptop, then switch the ◐ theme. (2 minutes)
+
+## 2c. Bolder layout and motion (Tan's call, 2026-12-15: "bolder layout and motion")
+Do this after 2b is merged. It needs no new content. It is allowed to bend two DESIGN.md rules (single
+720px column, no parallax); DESIGN.md section 4/5 and SPEC.md "Look" were updated to say how far.
+
+**Prompt**
+> Read AGENTS.md, docs/SPEC.md and docs/DESIGN.md (sections 4 and 5, "Bolder pass"). Make the page
+> bolder without leaving the Cyanotype palette, fonts or tokens. Plan first and wait for my OK. Then:
+> 1) Hero: headline at clamp(56px, 12vw, 168px), the city full-bleed under it and the first screen
+> filling 100svh. 2) Wide layout at 1200px and up: section titles in a sticky left column, content on
+> the right (keep one column on phones). 3) Three scroll moments, no more: (a) services list rows
+> reveal one by one with oversized mono numerals, (b) the city's camera eases as you scroll past the
+> hero, (c) the "200+ concurrent players" statement fills in word by word. 4) A hover or focus state on every link and card with
+> some personality (underline draws in, the print exposes). Use transform and opacity only, put the scroll work in public/site.js,
+> and honour prefers-reduced-motion (static, nothing hidden). Don't add libraries.
+
+**Done when:** at 1440px the first screen is a statement, not a page of text. Exactly three scroll
+moments exist. Reduced motion shows everything with no movement. Mobile Performance is still 70 or above in CI.
+**Check by:** scroll the preview on a laptop and a phone, then turn on "reduce motion" in your OS and reload.
 
 ## 3. Selected work: Keyforge case study
 **Prompt**

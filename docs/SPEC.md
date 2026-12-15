@@ -16,7 +16,7 @@ Not deployed yet. Live tanweerbaig.co.uk is still the 2021 site.
 ## Look
 Cyanotype system (Dec 2026): washed periwinkle / ultramarine, deep navy in dark mode, follows system theme,
 Instrument Serif + Instrument Sans + JetBrains Mono, rotating hero line (web, gamers, apps, AI workflows).
-The city stays as the one 3D moment, recoloured to match. No other heavy effects.
+The city stays as the one 3D moment, recoloured to match. Bolder pass: big hero type and at most three scroll moments (see DESIGN.md). No other heavy effects.
 
 ## In scope
 - Work section: Keyforge case study card (screenshots, 3 results) linking out to its own Vercel site.

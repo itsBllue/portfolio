@@ -61,7 +61,7 @@ Rules: sentence case everywhere. No all-caps, no letter-spaced eyebrows. Heading
 ## 4. Space, layout, shape
 
 - Spacing scale: 4, 8, 12, 16, 24, 32, 48, 72, 120. Sections are separated by 120 desktop / 72 mobile.
-- **Single reading column, max 720px**, left-aligned and offset slightly left of centre on wide screens. Project grid may widen to 1040px.
+- **Single reading column, max 720px** on phones and tablets, left-aligned. Bolder pass (2026-12-15): from 1200px the home page may use a two-column grid, with a sticky section title on the left and content on the right, up to 1040px wide. The hero headline may reach 168px.
 - Gutters: `max(5vw, 20px)`.
 - Radius: **2px** on cards and images (paper has corners), **999px** only on badges and buttons. Nothing in between.
 - **No shadows.** Depth comes from 1px `--line` borders and the surface steps.
@@ -80,7 +80,8 @@ Rules: sentence case everywhere. No all-caps, no letter-spaced eyebrows. Heading
   - Section reveal: 12px rise and fade, 400ms, `cubic-bezier(.2,.7,.2,1)`, once only.
   - Theme switch: 350ms background and colour transition.
   - Under `prefers-reduced-motion`: no typing, no reveal. The hero shows "I build things for the web, gamers, apps and AI workflows." as a static line.
-  - Never animate: body text, nav, layout shifts, parallax, cursor followers.
+  - Bolder pass (2026-12-15): at most three scroll-driven moments on the home page, using transform and opacity only, off under `prefers-reduced-motion`. Currently planned: services rows, city camera, proof statement fill.
+  - Never animate: body text, nav, layout shifts, cursor followers, or anything beyond those three scroll moments.
 
 ## 6. Components
 
