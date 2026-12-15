@@ -2,6 +2,9 @@
   "name": "tan-portfolio",
   "version": "3.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "build:city": "esbuild city/city.ts --bundle --minify --format=esm --target=es2020 --outfile=public/city/city.js",
     "predev": "npm run build:city",
