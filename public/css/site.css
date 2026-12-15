@@ -35,6 +35,7 @@ em { font-style: italic; }
 /* links and buttons */
 .link { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .link:hover { text-decoration-thickness: 3px; }
+.hero .row .link, .channels .link, .about__body .link { display: inline-flex; align-items: center; min-height: 44px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 44px; padding: 0 20px; border-radius: var(--radius-pill); font: 500 var(--text-sm)/1 var(--font-body); text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: background-color var(--dur-fast) var(--ease); }
 .btn--primary { background: var(--accent); color: var(--on-accent); }
 .btn--primary:hover { background: color-mix(in oklab, var(--accent) 92%, var(--ink)); }
@@ -50,9 +51,9 @@ em { font-style: italic; }
 .nav { position: sticky; top: 0; z-index: 20; transition: background-color var(--dur-base), border-color var(--dur-base); border-bottom: 1px solid transparent; }
 .nav.is-scrolled { background: var(--surface); border-bottom-color: var(--line); }
 .nav__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 64px; }
-.nav__logo { font: italic 400 24px/1 var(--font-display); text-decoration: none; }
+.nav__logo { display: inline-flex; align-items: center; min-height: 44px; font: italic 400 24px/1 var(--font-display); text-decoration: none; }
 .nav__links { display: flex; align-items: center; gap: var(--s-5); }
-.nav__links a { font: 400 var(--text-xs)/1 var(--font-mono); text-decoration: none; padding-block: 14px; }
+.nav__links a { display: inline-flex; align-items: center; min-height: 44px; font: 400 var(--text-xs)/1 var(--font-mono); text-decoration: none; }
 .nav__links a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
 .theme { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; border-radius: var(--radius-pill); cursor: pointer; font-size: 20px; }
 .theme:hover { background: var(--surface-sunk); }
@@ -63,6 +64,12 @@ em { font-style: italic; }
 .hero h1 { display: grid; gap: var(--s-2); }
 .hero__line { font-style: italic; }
 .hero__word { color: var(--accent); font-style: normal; }
+/* Screen readers always get the static line. Reduced motion shows it instead of the typed one (DESIGN.md, Motion). */
+.hero__static { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .hero__line[aria-hidden] { display: none; }
+  .hero__static { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+}
 .hero .lead { margin-top: var(--s-6); }
 .hero .row { margin-top: var(--s-6); }
 .hero .badge { margin-bottom: var(--s-6); }
@@ -82,7 +89,7 @@ em { font-style: italic; }
 .city__stats dt { font-size: var(--text-xs); color: var(--c-muted); }
 .city__stats dd { font: 400 15px/1.2 var(--font-mono); font-variant-numeric: tabular-nums; }
 .city__toggle { display: flex; align-items: center; gap: var(--s-3); min-height: 44px; margin: 0 -4px -4px; padding: 0 4px; background: none; border: 0; color: var(--c-ink); font: 500 var(--text-sm) var(--font-body); cursor: pointer; }
-.city__switch { width: 34px; height: 20px; border-radius: 10px; background: rgba(228,230,245,.22); position: relative; transition: background .2s ease; flex: none; }
+.city__switch { width: 34px; height: 20px; border-radius: var(--radius-pill); background: rgba(228,230,245,.22); position: relative; transition: background .2s ease; flex: none; }
 .city__switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--c-ink); transition: transform .2s var(--ease); }
 .city__toggle[aria-pressed="true"] .city__switch { background: var(--c-accent); }
 .city__toggle[aria-pressed="true"] .city__switch::after { transform: translateX(14px); background: var(--c-bg); }
@@ -164,7 +171,7 @@ em { font-style: italic; }
 .footer { margin-top: var(--s-9); padding-block: var(--s-7); border-top: var(--border); }
 .footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-4); }
 .footer nav { display: flex; flex-wrap: wrap; gap: var(--s-5); }
-.footer a { text-decoration: none; }
+.footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .footer a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
 
 /* section reveal: once, 12px rise */
