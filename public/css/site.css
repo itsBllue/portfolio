@@ -184,7 +184,7 @@ a.card:hover h3 { text-decoration: underline; text-decoration-color: var(--accen
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 639px) { .form { grid-template-columns: 1fr; } }
 .channels { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin-top: var(--s-6); }
-.channels a { display: inline-flex; align-items: center; gap: var(--s-2); }
+.channels :is(a, .channels__text) { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; }
 
 /* footer */
 .footer { margin-top: var(--s-9); padding-block: var(--s-7); border-top: var(--border); }

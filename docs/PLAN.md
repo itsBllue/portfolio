@@ -102,7 +102,7 @@ Tan supplies: a square photo (at least 800×800), Discord username and profile l
 titles and dates, and the hero subline in their own words (or OK the current one).
 **Prompt**
 > Read AGENTS.md. Put the photo at public/tan.jpg and update content/site.ts: about.photo, contact.discordHandle,
-> contact.discordUrl, cv.experience dates/titles, hero.intro. Values: [paste them]. Remove every
+> cv.experience dates/titles, hero.intro. Values: [paste them]. Remove every
 > PLACEHOLDER comment you resolve. Don't change any layout or CSS.
 
 **Done when:** `grep -rn PLACEHOLDER content lib` prints nothing, and the Discord link shows in the brief section.

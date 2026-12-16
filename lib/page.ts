@@ -22,8 +22,6 @@ export const icon = (name: string) =>
 
 export const MAIN_ACTION = "Send a brief";
 
-const hasDiscord = !/YOUR_|your-discord/.test(site.contact.discordUrl + site.contact.discordHandle);
-
 /** Everything in <head> shared by every page of the site. */
 export function head({ title, description, path = "/" }: { title: string; description: string; path?: string }) {
   return `<meta charset="utf-8">
@@ -278,7 +276,7 @@ function brief() {
       </form>
       <ul class="channels">
         <li><a class="link" href="mailto:${esc(c.email)}">${icon("mail")}Email me</a></li>
-        ${hasDiscord ? `<li><a class="link" href="${esc(c.discordUrl)}" rel="noreferrer">${icon("chat")}Discord</a></li>` : ""}
+        <li class="channels__text">${icon("chat")}Discord: <span class="mono">${esc(c.discordHandle)}</span></li>
         <li><a class="link" href="${esc(c.github)}" rel="noreferrer">${icon("github")}GitHub</a></li>
         <li><a class="link" href="${esc(c.linkedin)}" rel="noreferrer">${icon("linkedin")}LinkedIn</a></li>
       </ul>
