@@ -20,7 +20,7 @@ Instrument Serif + Instrument Sans + JetBrains Mono, rotating hero line (web, ga
 The city stays as the one 3D moment, recoloured to match. Bolder pass: big hero type and at most three scroll moments (see DESIGN.md). No other heavy effects.
 
 ## In scope
-- Work section: Keyforge case study card (screenshots, 3 results) linking out to its own Vercel site.
+- Work section: Keyforge case study card (screenshots, 3 results) linking out to its own Vercel site. Hidden until Keyforge has a live URL (Tan, 2026-12-16).
 - Fill placeholders: photo, Discord, CV dates.
 - Ship on tanweerbaig.co.uk via Vercel.
 
@@ -32,7 +32,7 @@ Blog, CMS, new demos (Keyforge is the demo), hosting Keyforge inside the portfol
 - A brief sent from the live site arrives in Tan's inbox.
 - Lighthouse: mobile Performance >= 70, desktop >= 85, Accessibility >= 95.
 - Phones and reduce-motion get the poster image, not the live city, until tapped.
-- No PLACEHOLDER text left; Keyforge link opens the live configurator.
+- No PLACEHOLDER text left; once Keyforge is live, its card links to the live configurator.
 
 ## Check by
 - Show the preview for 5 seconds to one person who doesn't know FiveM and ask "what does he do?"

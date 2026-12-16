@@ -46,8 +46,11 @@ export function head({ title, description, path = "/" }: { title: string; descri
 <link rel="stylesheet" href="/css/site.css">`;
 }
 
+/** Selected work shows only projects that have a live URL. With none, the section, its nav link and its number are skipped. */
+const shownWork = site.work.filter((w) => w.url);
+
 const navLinks = [
-  { href: "#work", label: "work" },
+  ...(shownWork.length ? [{ href: "#work", label: "work" }] : []),
   { href: "#services", label: "services" },
   { href: "#about", label: "about" },
   { href: "#brief", label: "contact", cta: true },
@@ -68,7 +71,7 @@ export function nav(base = "") {
 
 /** A numbered section heading: `01  What I build`. */
 const secHead = (n: number, id: string, title: string, sub?: string) => `<div class="sec-head">
-        <p class="mono">${String(n).padStart(2, "0")}</p>
+        <p class="mono">${String(shownWork.length ? n : n - 1).padStart(2, "0")}</p>
         <h2 id="${id}">${title}</h2>${sub ? `\n        <p>${sub}</p>` : ""}
       </div>`;
 
@@ -115,14 +118,15 @@ function hero() {
 /* ---------- selected work ---------- */
 
 function work() {
-  const cards = site.work
+  if (!shownWork.length) return "";
+  const cards = shownWork
     .map((w, i) => {
       const inner = `<div class="print"><img src="${esc(w.image)}" alt="${esc(w.alt)}" width="1440" height="900" loading="lazy"></div>
           <p class="card__meta mono">${String(i + 1).padStart(2, "0")} — ${esc(w.meta)} — ${esc(w.year)}</p>
           <h3>${esc(w.title)}</h3>
           <p>${esc(w.body)}</p>
-          <p class="badge">${esc(w.url ? w.status : "In progress")}</p>`;
-      return `<li>${w.url ? `<a class="card" href="${esc(w.url)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="card">${inner}</div>`}</li>`;
+          <p class="badge">${esc(w.status)}</p>`;
+      return `<li><a class="card" href="${esc(w.url)}" target="_blank" rel="noopener">${inner}</a></li>`;
     })
     .join("\n        ");
   return `<section id="work" aria-labelledby="work-h">

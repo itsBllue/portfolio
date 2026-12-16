@@ -92,7 +92,7 @@ export const site = {
     ],
   },
 
-  /** Selected work. Add an object to show another project. An empty `url` shows the card without a link. */
+  /** Selected work. Add an object to show another project. A project without a `url` is not shown (Keyforge waits for its live URL). */
   work: [
     {
       title: "Keyforge, a 3D product configurator",
