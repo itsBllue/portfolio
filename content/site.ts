@@ -71,6 +71,14 @@ export const site = {
     scene: {
       label: "A desk drawn as a blueprint: monitor, keyboard, lamp and plant draw themselves in, and the monitor cycles through what Tan builds.",
       labels: ["Web apps", "APIs and databases", "AWS hosting", "3D and interactive"],
+      /** Clickable parts of the desk: `href` jumps to a section, `action` runs a behaviour (scene/scene.ts). */
+      hotspots: [
+        { part: "monitor", label: "What I build", href: "#services" },
+        { part: "keyboard", label: "Type something", action: "type" },
+        { part: "mug", label: "About me", href: "#about" },
+        { part: "lamp", label: "Light or dark", action: "theme" },
+        { part: "plant", label: "Selected work", href: "#work" },
+      ],
     },
   },
 

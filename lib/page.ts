@@ -91,7 +91,7 @@ function hero() {
         <a class="link" href="#services">What I build ↓</a>
       </div>
     </div>
-    <div class="scene" data-scene data-labels='${esc(JSON.stringify(h.scene.labels))}' role="group" aria-label="${esc(h.scene.label)}">
+    <div class="scene" data-scene data-labels='${esc(JSON.stringify(h.scene.labels))}' data-hotspots='${esc(JSON.stringify(h.scene.hotspots))}' role="group" aria-label="${esc(h.scene.label)}">
       <img class="scene__poster" src="/scene/poster.jpg" alt="An isometric desk drawn as a blue-and-white blueprint, with a monitor, keyboard, lamp and plant" width="1440" height="552" fetchpriority="high">
       <button class="scene__start btn" type="button" hidden data-scene-start>Start the live scene</button>
       <button class="scene__pause" type="button" aria-label="Pause the scene" data-scene-pause data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>

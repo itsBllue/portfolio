@@ -96,6 +96,13 @@ em { font-style: italic; }
 .scene__pause[data-state="paused"] .i-pause { display: none; } .scene__pause[data-state="paused"] .i-play { display: block; }
 .scene:not(.is-live) .scene__pause { display: none; }
 .scene :focus-visible { outline-color: var(--c-accent); }
+/* clickable parts of the desk: links and buttons laid over the drawing by scene.ts */
+.scene__spots { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.scene__spot { position: absolute; left: 0; top: 0; display: block; padding: 0; border: 1px solid transparent; border-radius: 2px; background: none; cursor: pointer; pointer-events: auto; }
+.scene__spot:hover, .scene__spot:focus-visible { border-color: rgba(228,230,245,.6); }
+.scene__spot span { position: absolute; left: 50%; bottom: 100%; translate: -50% -6px; padding: 4px 10px; border-radius: 999px; background: #0e1024; color: var(--c-ink); font: 400 12px/1.4 var(--font-mono); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--dur-fast) var(--ease); }
+.scene__spot:hover span, .scene__spot:focus-visible span { opacity: 1; }
+@media (hover: none) { .scene__spot span { opacity: .85; } }
 
 /* project cards: the whole card is one link */
 .cards { display: grid; gap: var(--s-7); }
