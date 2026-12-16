@@ -80,7 +80,7 @@ Rules: sentence case everywhere. No all-caps, no letter-spaced eyebrows. Heading
   - Section reveal: 12px rise and fade, 400ms, `cubic-bezier(.2,.7,.2,1)`, once only.
   - Theme switch: 350ms background and colour transition.
   - Under `prefers-reduced-motion`: no typing, no reveal. The hero shows "I build things for the web, gamers, apps and AI workflows." as a static line.
-  - Bolder pass (2026-12-15): at most three scroll-driven moments on the home page, using transform and opacity only, off under `prefers-reduced-motion`. Currently planned: services rows, city camera, proof statement fill.
+  - Bolder pass (2026-12-15): at most three scroll-driven moments on the home page, using transform and opacity only, off under `prefers-reduced-motion`. Currently planned: services rows, scene camera, proof statement fill.
   - Never animate: body text, nav, layout shifts, cursor followers, or anything beyond those three scroll moments.
 
 ## 6. Components
@@ -153,4 +153,4 @@ Example hero:
 - Tokens: `public/css/tokens.css` (from this file). Page styles: `public/css/site.css`. Change values here first, then there.
 - Fonts load from Google Fonts in `head()` in `lib/page.ts`.
 - Theme flash is avoided by an inline script in `head()` that sets `data-theme` from localStorage before paint.
-- The 3D city (`city/city.ts`) is the one heavy effect on the site. It stays a "night print" in both themes: navy ground, ultramarine buildings, periwinkle lights, no bloom or glow.
+- The 3D workshop (`scene/scene.ts`) is the one heavy effect on the site. It is a blueprint in both themes: ultramarine ground, periwinkle lines, no lights, shadows, bloom or glow.
