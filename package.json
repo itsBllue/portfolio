@@ -6,10 +6,10 @@
     "node": "22.x"
   },
   "scripts": {
-    "build:city": "esbuild city/city.ts --bundle --minify --format=esm --target=es2020 --outfile=public/city/city.js",
-    "predev": "npm run build:city",
+    "build:scene": "esbuild scene/scene.ts --bundle --minify --format=esm --target=es2020 --outfile=public/scene/scene.js",
+    "predev": "npm run build:scene",
     "dev": "next dev",
-    "prebuild": "npm run build:city",
+    "prebuild": "npm run build:scene",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
