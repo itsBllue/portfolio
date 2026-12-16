@@ -132,6 +132,7 @@ function makeScreen(labels: string[]) {
   let index = 0;
   let typed = 0;
   let input: string | null = null; // text the visitor is typing on the keyboard, or null when idle
+  let note: string | null = null; // a short message from a click, shown instead of the cycling label
 
   const draw = () => {
     const { width: w, height: h } = canvas;
@@ -158,7 +159,8 @@ function makeScreen(labels: string[]) {
     }
     ctx.fillStyle = "#e4e6f5";
     ctx.font = '400 66px "Instrument Serif", Georgia, serif';
-    const text = labels[index].slice(0, typed);
+    const text = note ?? labels[index].slice(0, typed);
+    if (note !== null) ctx.font = '400 44px "Instrument Serif", Georgia, serif';
     ctx.fillText(text, 40, h / 2 + 30);
     ctx.fillStyle = "#8c98ff";
     ctx.fillRect(44 + ctx.measureText(text).width, h / 2 - 22, 5, 62);
@@ -171,7 +173,7 @@ function makeScreen(labels: string[]) {
   /** Types the current label, then moves to the next. Call with the elapsed seconds. */
   let acc = 0;
   const step = (dt: number) => {
-    if (input !== null) return;
+    if (input !== null || note !== null) return;
     acc += dt;
     const full = labels[index].length;
     if (typed < full && acc > 0.07) { acc = 0; typed++; draw(); }
@@ -182,7 +184,8 @@ function makeScreen(labels: string[]) {
   // the mono and serif fonts may not be loaded yet; redraw once they are
   void document.fonts?.load('24px "JetBrains Mono"').then(() => document.fonts.load('66px "Instrument Serif"')).then(draw);
   const setInput = (text: string | null) => { input = text; draw(); };
-  return { tex, step, setInput };
+  const setNote = (text: string | null) => { note = text; draw(); };
+  return { tex, step, setInput, setNote };
 }
 
 /* ---------- the scene ---------- */
@@ -221,6 +224,45 @@ export function mountScene(host: HTMLElement) {
     return { obj, mat, base: mat.opacity, total: p.seg.length / 3, start: i * 0.32, dur: 0.9 };
   });
   const named = Object.fromEntries(parts.map((p, i) => [p.name, { ...drawn[i], seg: p.seg }]));
+  /* reactions: steam over the mug, a light cone from the lamp, leaves that grow on the plant */
+  const extra = (seg: Seg) => {
+    const geo = new BufferGeometry();
+    geo.setAttribute("position", new Float32BufferAttribute(seg, 3));
+    const mat = new LineBasicMaterial({ color: INK, transparent: true, opacity: 0 });
+    world.add(new LineSegments(geo, mat));
+    return { geo, mat, total: seg.length / 3 };
+  };
+  const STEAM = [0, 1, 2].map((k) => ({ x: -3.15 + k * 0.15, z: 0.3, k }));
+  const steamSeg = (t: number) =>
+    STEAM.flatMap(({ x, z, k }) => {
+      const out: Seg = [];
+      for (let i = 0; i < 11; i++) {
+        const y1 = DESK_Y + 0.6 + i * 0.12;
+        const y2 = y1 + 0.12;
+        const w = (y: number) => x + Math.sin(y * 4 + t * 2 + k * 2) * 0.1;
+        out.push(w(y1), y1, z, w(y2), y2, z);
+      }
+      return out;
+    });
+  const steam = extra(steamSeg(0));
+  const cone = extra([
+    ...ring(1.3, DESK_Y + 0.03, 0.5, 1.1, 28),
+    ...ring(1.3, DESK_Y + 0.03, 0.5, 0.55, 20),
+    ...[0, 1, 2, 3].flatMap((i) => [2.15, DESK_Y + 2.3, -0.5, 1.3 + Math.cos((i / 4) * Math.PI * 2) * 1.1, DESK_Y + 0.03, 0.5 + Math.sin((i / 4) * Math.PI * 2) * 1.1]),
+  ]);
+  const leaves = extra(
+    [[-3.4, 1.5], [-2.8, 1.4], [-3.25, 1.8]].flatMap(([tx, ty]) =>
+      [0.45, 0.75, 1].flatMap((f) => {
+        const px = -3.2 + (tx + 3.2) * f;
+        const py = DESK_Y + 0.55 + (ty - 0.55) * f;
+        return [px, py, -1.3, px - 0.4, py + 0.18, -1.3, px, py, -1.3, px + 0.4, py + 0.18, -1.3];
+      }),
+    ),
+  );
+  const isDark = () => (document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  const level = { steam: 0, lamp: isDark() ? 1 : 0, plant: 0 };
+  const target = { ...level };
+  new MutationObserver(() => { target.lamp = isDark() ? 1 : 0; if (!running) { level.lamp = target.lamp; draw(0); } }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   const lastDrawn = drawn[drawn.length - 1];
   const ASSEMBLE = lastDrawn.start + lastDrawn.dur;
 
@@ -302,13 +344,34 @@ export function mountScene(host: HTMLElement) {
       el.append(label);
       const part = named[sp.part];
       const light = (on: boolean) => { part.mat.color.set(on ? 0xffffff : INK); part.mat.opacity = on ? 1 : part.base; refresh(); };
-      el.addEventListener("pointerenter", () => light(true));
-      el.addEventListener("pointerleave", () => light(false));
-      el.addEventListener("focus", () => light(true));
-      el.addEventListener("blur", () => light(false));
-      el.addEventListener("click", () => {
+      const held = { v: false };
+      /** The reaction of this part: the mug steams, the lamp lights, the plant grows. */
+      const react = (on: boolean) => {
+        const key = sp.part === "mug" ? "steam" : sp.part === "plant" ? "plant" : sp.part === "lamp" ? "lamp" : null;
+        if (!key) return;
+        if (on) target[key] = 1;
+        else if (!held.v) target[key] = key === "lamp" ? (isDark() ? 1 : 0) : 0;
+        refresh();
+      };
+      const enter = () => { light(true); react(true); };
+      const leave = () => { light(false); react(false); };
+      el.addEventListener("pointerenter", enter);
+      el.addEventListener("pointerleave", leave);
+      el.addEventListener("focus", enter);
+      el.addEventListener("blur", leave);
+      el.addEventListener("click", (e) => {
+        held.v = true;
+        react(true);
+        setTimeout(() => { held.v = false; if (!el.matches(":hover, :focus-visible")) react(false); }, 2500);
         if (sp.action === "type") startTyping();
         if (sp.action === "theme") document.querySelector<HTMLButtonElement>("[data-theme-toggle]")?.click();
+        if (sp.href) {
+          // let the reaction play before the page scrolls
+          e.preventDefault();
+          screen.setNote(`Opening ${sp.label.toLowerCase()}`);
+          refresh();
+          setTimeout(() => { screen.setNote(null); location.hash = sp.href!; refresh(); }, reduced ? 0 : 700);
+        }
       });
       layer.append(el);
       return { el, part: sp.part };
@@ -376,6 +439,14 @@ export function mountScene(host: HTMLElement) {
       camera.zoom = 1 + 0.18 * heroP; // scroll moment 2
       camera.updateProjectionMatrix();
     }
+    for (const key of ["steam", "lamp", "plant"] as const) {
+      level[key] = reduced ? target[key] : level[key] + (target[key] - level[key]) * Math.min(1, dt * 4 || 1);
+    }
+    steam.mat.opacity = level.steam * 0.7;
+    if (level.steam > 0.01) { steam.geo.attributes.position.array.set(steamSeg(time)); steam.geo.attributes.position.needsUpdate = true; }
+    cone.mat.opacity = level.lamp * 0.8;
+    leaves.geo.setDrawRange(0, Math.floor((leaves.total * level.plant) / 2) * 2);
+    leaves.mat.opacity = level.plant > 0.01 ? 0.95 : 0;
     for (const row of keyMeshes) for (const m of row) { const mat = m.material as MeshBasicMaterial; if (mat.opacity > 0 && dt) mat.opacity = Math.max(0, mat.opacity - dt * 3); }
     placeSpots();
     renderer.render(scene, camera);
