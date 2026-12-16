@@ -136,10 +136,8 @@ export const site = {
 
   about: {
     heading: "Tan Baig, developer in London",
-    // PLACEHOLDER — drop your photo in /public/tan.jpg (square, at least 800×800) and keep this path,
-    // or point it at your CDN image.
-    photo: "/tan-placeholder.svg",
-    photoAlt: "Tan Baig",
+    photo: "/tan.jpg",
+    photoAlt: "Tan Baig, smiling, in glasses and a dark shirt",
     paragraphs: [
       "I'm Tan, a full-stack developer based in London. I started in technical support, where I saw how software lets people down, and moved into building the interfaces, APIs and databases behind it.",
       "One place I learned to build for scale was FiveM: systems for roleplay servers where hundreds of players hit the same code at once and a slow query shows within seconds. Today I build the whole stack, interface, API, database and cloud, for businesses and game servers alike.",
@@ -148,9 +146,7 @@ export const site = {
 
   contact: {
     email: "Tanweerkbaig@gmail.com",
-    // PLACEHOLDER — your Discord username and an invite or profile link
-    discordHandle: "your-discord",
-    discordUrl: "https://discord.com/users/YOUR_DISCORD_USER_ID",
+    discordHandle: "iamblue_",
     github: "https://github.com/itsBllue",
     linkedin: "https://www.linkedin.com/in/tkb/",
     budgets: ["Under £500", "£500 – £1,500", "£1,500 – £5,000", "£5,000+", "Not sure yet"],
