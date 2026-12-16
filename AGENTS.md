@@ -16,7 +16,7 @@ Read this file, docs/SPEC.md and docs/DESIGN.md before every task. Keep the part
 - content/site.ts : all copy (hero, work cards, bundles, FAQ, contact, CV). Search PLACEHOLDER for gaps.
 - lib/page.ts     : builds the home page HTML from content. lib/cv.ts builds /cv.
 - app/route.ts, app/cv/route.ts : serve those pages. app/api/quote/route.ts : brief form -> Resend email.
-- city/city.ts    : Three.js "living server city" hero. Bundled by esbuild to public/city/city.js (generated, not committed).
+- scene/scene.ts  : Three.js blueprint workshop hero (line drawing, monitor cycles what Tan builds). Bundled by esbuild to public/scene/scene.js (generated, not committed); poster at public/scene/poster.jpg.
 - public/css/     : tokens.css (Cyanotype tokens + @font-face) + site.css. public/fonts/: self-hosted woff2. public/site.js: theme, typewriter, reveal, form.
 - public/work/    : project screenshots for Selected work.
 - docs/SPEC.md    : audience, scope, Done when, Check by. If a request conflicts with it, stop and ask.

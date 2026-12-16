@@ -9,5 +9,5 @@ next-env.d.ts
 .taste-skill/
 shots/
 backup-before-redesign.tar.gz
-public/city/city.js
+public/scene/scene.js
 .lighthouseci/

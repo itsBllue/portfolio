@@ -1,7 +1,7 @@
 /**
  * The home page, rendered as plain HTML from content/site.ts and served by app/route.ts.
  * Look and rules: docs/DESIGN.md ("Cyanotype"). Styles: public/css/tokens.css + site.css.
- * Behaviour: public/site.js (theme, typewriter, reveal, form) and public/city/city.js (the 3D city).
+ * Behaviour: public/site.js (theme, typewriter, reveal, form) and public/scene/scene.js (the 3D workshop).
  */
 import { bundles, site } from "@/content/site";
 
@@ -91,22 +91,10 @@ function hero() {
         <a class="link" href="#services">What I build ↓</a>
       </div>
     </div>
-    <div class="city" data-city role="group" aria-label="A live 3D city in Three.js: ${esc(h.city.label)}">
-      <img class="city__poster" src="/city/poster.jpg" alt="A low-poly city at night in shades of blue, its streets full of glowing markers" width="1040" height="650" fetchpriority="high">
-      <div class="city__hud">
-        <p class="city__title">System live</p>
-        <dl class="city__stats">
-          <div><dt>Users online</dt><dd data-city-players>214</dd></div>
-          <div><dt>Avg query</dt><dd data-city-query>2.8 ms</dd></div>
-          <div><dt>Events/s</dt><dd data-city-eps>38</dd></div>
-        </dl>
-        <button class="city__toggle" type="button" aria-pressed="false" data-city-peak><span class="city__switch" aria-hidden="true"></span>Peak hour</button>
-        <p class="city__help">Drag to turn the city. Click a user to follow them.</p>
-      </div>
-      <ol class="city__feed" aria-hidden="true" data-city-feed></ol>
-      <p class="city__tag" role="status" hidden data-city-tag></p>
-      <button class="city__start btn" type="button" hidden data-city-start>Start the live city</button>
-      <button class="city__pause" type="button" aria-label="Pause the city" data-city-pause data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
+    <div class="scene" data-scene data-labels='${esc(JSON.stringify(h.scene.labels))}' data-hotspots='${esc(JSON.stringify(h.scene.hotspots))}' role="group" aria-label="${esc(h.scene.label)}">
+      <img class="scene__poster" src="/scene/poster.jpg" alt="An isometric desk drawn as a blue-and-white blueprint, with a monitor, keyboard, lamp and plant" width="1440" height="552" fetchpriority="high">
+      <button class="scene__start btn" type="button" hidden data-scene-start>Start the live scene</button>
+      <button class="scene__pause" type="button" aria-label="Pause the scene" data-scene-pause data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
     </div>
     <ul class="hero__strip mono wrap wrap--wide" aria-label="At a glance">${h.strip.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
   </section>`;
@@ -301,7 +289,7 @@ export function footer(base = "") {
 }
 
 export const scripts = `<script type="module" src="/site.js"></script>`;
-const cityScript = `<script type="module" src="/city/city.js"></script>`;
+const sceneScript = `<script type="module" src="/scene/scene.js"></script>`;
 
 export function homePage() {
   return `<!doctype html>
@@ -323,7 +311,7 @@ ${nav()}
 </main>
 ${footer()}
 ${scripts}
-${cityScript}
+${sceneScript}
 </body>
 </html>`;
 }

@@ -35,7 +35,7 @@ export const bundles: Bundle[] = [
   {
     id: "frontend",
     title: "Builds front ends and 3D scenes",
-    line: "Figma designs built pixel-close, plus 3D in Three.js like the city above, in typed components your team can maintain.",
+    line: "Figma designs built pixel-close, plus 3D in Three.js like the workshop above, in typed components your team can maintain.",
     name: "Frontend builds",
     skills: ["TypeScript", "React", "Next.js", "Three.js", "Tailwind CSS", "Figma"],
   },
@@ -67,8 +67,19 @@ export const site = {
     staticLine: "I build things for the web, gamers, apps and AI workflows.",
     intro:
       "I build web apps, APIs and AWS hosting, plus 3D in Three.js when a product needs it. Send a brief and get a fixed quote within 48 hours.",
-    /** The live Three.js city beside the headline (city/city.ts). */
-    city: { label: "214 users move through a city block; the panel shows users online and query times, and peak hour doubles the load." },
+    /** The live Three.js workshop beside the headline (scene/scene.ts). `labels` cycle on its monitor. */
+    scene: {
+      label: "A desk drawn as a blueprint: monitor, keyboard, lamp and plant draw themselves in, and the monitor cycles through what Tan builds.",
+      labels: ["Web apps", "APIs and databases", "AWS hosting", "3D and interactive"],
+      /** Clickable parts of the desk: `href` jumps to a section, `action` runs a behaviour (scene/scene.ts). */
+      hotspots: [
+        { part: "monitor", label: "What I build", href: "#services" },
+        { part: "keyboard", label: "Type something", action: "type" },
+        { part: "mug", label: "About me", href: "#about" },
+        { part: "lamp", label: "Light or dark", action: "theme" },
+        { part: "plant", label: "Selected work", href: "#work" },
+      ],
+    },
   },
 
   /** Shown as a small status in the nav and contact section. */
