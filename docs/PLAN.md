@@ -14,7 +14,7 @@ must ask, not invent.
 - [x] 2b. Cyanotype restyle review (PR #16, the code is already in it)
 - [x] 2c. Bolder first screen and motion
 - [x] 3. Selected work: Keyforge case study
-- [ ] 4. Real content: photo, Discord, CV dates, hero subline
+- [x] 4. Real content: photo, Discord, CV dates, hero subline
 - [ ] 5. Brief form sends email (Resend)
 - [x] 6. Performance pass to the spec's Lighthouse targets
 - [ ] 7. Launch on tanweerbaig.co.uk

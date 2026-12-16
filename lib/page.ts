@@ -216,7 +216,7 @@ export const cvTable = (entries: Entry[]) => `<ul class="cv-table">${entries
 function about() {
   const a = site.about;
   const cv = site.cv;
-  const rows = [...cv.experience.filter((e) => !e.period.includes("PLACEHOLDER")), ...cv.certifications, ...cv.education];
+  const rows = [...cv.experience, ...cv.certifications, ...cv.education];
   return `<section id="about" aria-labelledby="about-h">
     <div class="wrap">
       ${secHead(5, "about-h", esc(a.heading))}
