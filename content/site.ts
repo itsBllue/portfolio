@@ -163,9 +163,21 @@ export const site = {
         body: "Built a game-mode framework in TypeScript, React and Node.js for a major FiveM server (200+ concurrent players): daily active users up over 200%, latency down 30%, and the interface moved from vanilla JavaScript to React. Also web projects for private clients.",
       },
       {
+        role: "Provisioning Analyst",
+        org: "Utility Warehouse, remote",
+        period: "Dec 2024 – present",
+        body: "Work with Openreach field engineers and third-party providers to diagnose and resolve FTTP and FTTC faults, protecting activation dates and SLAs. Manage broadband provisioning workflows and resolve complex BOM and One Touch Switch order exceptions. Audit recurring installation and routing failures and present data-backed process improvements.",
+      },
+      {
+        role: "Provisioning Advisor",
+        org: "Utility Warehouse, remote",
+        period: "2024",
+        body: "Oversaw high-volume broadband orders and provider migrations, coordinating line activations and engineer schedules to minimise downtime. Cut repeat customer contacts with proactive exception tracking and clear escalation handoffs.",
+      },
+      {
         role: "Technical Advisor",
         org: "Utility Warehouse, remote",
-        period: "2019 – present",
+        period: "2019 – 2024",
         body: "Customer-facing technical support with an average satisfaction score of 90% per call. Prototyped a staff scheduling app (React Native, Python, Express) and a customer outage map (Next.js, Express).",
       },
     ],
